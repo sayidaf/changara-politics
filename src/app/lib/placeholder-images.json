@@ -1,0 +1,29 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "pillar-infrastructure",
+      "description": "Modern paved road in a rural setting",
+      "imageUrl": "https://picsum.photos/seed/road/800/600",
+      "imageHint": "modern road"
+    },
+    {
+      "id": "pillar-education",
+      "description": "Students in a bright classroom",
+      "imageUrl": "https://picsum.photos/seed/school/800/600",
+      "imageHint": "classroom education"
+    },
+    {
+      "id": "pillar-healthcare",
+      "description": "A modern health clinic",
+      "imageUrl": "https://picsum.photos/seed/clinic/800/600",
+      "imageHint": "healthcare clinic"
+    },
+    {
+      "id": "pillar-agriculture",
+      "description": "Lush green farm with irrigation",
+      "imageUrl": "https://picsum.photos/seed/farm/800/600",
+      "imageHint": "agriculture farm"
+    }
+  ]
+}
