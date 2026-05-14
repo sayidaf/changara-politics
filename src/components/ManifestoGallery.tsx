@@ -50,13 +50,19 @@ export function ManifestoGallery() {
               className="group relative h-[400px] rounded-xl overflow-hidden animate-in fade-in slide-in-from-bottom-8 duration-700"
               style={{ animationDelay: `${index * 150}ms` }}
             >
-              <Image 
-                src={img?.imageUrl || ''} 
-                alt={pillar.title} 
-                fill 
-                className="object-cover transition-transform duration-500 group-hover:scale-110"
-                data-ai-hint={img?.imageHint}
-              />
+              {img?.imageUrl ? (
+                <Image 
+                  src={img.imageUrl} 
+                  alt={pillar.title} 
+                  fill 
+                  className="object-cover transition-transform duration-500 group-hover:scale-110"
+                  data-ai-hint={img.imageHint}
+                />
+              ) : (
+                <div className="absolute inset-0 bg-secondary flex items-center justify-center">
+                  <span className="text-xs text-muted-foreground uppercase tracking-widest">Image Pending</span>
+                </div>
+              )}
               <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
               <div className="absolute bottom-0 p-6 flex flex-col gap-3">
                 <Badge variant="outline" className="w-fit border-accent text-accent font-body uppercase text-[10px] tracking-tighter">
