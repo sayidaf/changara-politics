@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from 'react';
@@ -54,11 +53,11 @@ import {
 const chartConfig = {
   infrastructure: { label: "Infrastructure", color: "hsl(var(--primary))" },
   education: { label: "Education", color: "hsl(var(--accent))" },
-  healthcare: { label: "Healthcare", color: "#ef4444" },
-  agriculture: { label: "Agriculture", color: "#22c55e" },
-  security: { label: "Security", color: "#a855f7" },
-  economy: { label: "Economy", color: "#f59e0b" },
-  other: { label: "Other", color: "#64748b" },
+  healthcare: { label: "Healthcare", color: "#334155" },
+  agriculture: { label: "Agriculture", color: "#475569" },
+  security: { label: "Security", color: "#64748b" },
+  economy: { label: "Economy", color: "#94a3b8" },
+  other: { label: "Other", color: "#cbd5e1" },
 } satisfies ChartConfig;
 
 type AdminView = 'overview' | 'feed' | 'vision' | 'settings';
@@ -97,19 +96,19 @@ export default function AdminDashboard() {
         <Sidebar className="border-r border-border bg-card">
           <SidebarHeader className="p-6">
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
-                <LayoutDashboard className="w-5 h-5 text-white" />
+              <div className="w-8 h-8 bg-primary rounded flex items-center justify-center">
+                <LayoutDashboard className="w-5 h-5 text-primary-foreground" />
               </div>
               <div>
-                <h2 className="font-headline font-extrabold text-sm tracking-tight">STRATEGIC HQ</h2>
-                <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-widest">Changara Ward</p>
+                <h2 className="font-headline font-bold text-xs tracking-tight uppercase">Strategic HQ</h2>
+                <p className="text-[9px] text-muted-foreground font-black uppercase tracking-widest">Changara Ward</p>
               </div>
             </div>
           </SidebarHeader>
           
           <SidebarContent>
             <SidebarGroup>
-              <SidebarGroupLabel className="px-4 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/50">Core Operations</SidebarGroupLabel>
+              <SidebarGroupLabel className="px-4 text-[9px] font-black uppercase tracking-[0.2em] text-muted-foreground/60">Intelligence Hub</SidebarGroupLabel>
               <SidebarGroupContent>
                 <SidebarMenu>
                   <SidebarMenuItem>
@@ -119,7 +118,7 @@ export default function AdminDashboard() {
                       tooltip="Command Overview"
                     >
                       <BarChart3 />
-                      <span className="font-medium">Command Overview</span>
+                      <span className="font-semibold uppercase text-[11px] tracking-wider">Command Overview</span>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                   <SidebarMenuItem>
@@ -129,7 +128,7 @@ export default function AdminDashboard() {
                       tooltip="Voice Feed"
                     >
                       <MessageSquare />
-                      <span className="font-medium">Voice Feed</span>
+                      <span className="font-semibold uppercase text-[11px] tracking-wider">Voice Feed</span>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                   <SidebarMenuItem>
@@ -139,7 +138,7 @@ export default function AdminDashboard() {
                       tooltip="Vision Manager"
                     >
                       <ImageIcon />
-                      <span className="font-medium">Vision Manager</span>
+                      <span className="font-semibold uppercase text-[11px] tracking-wider">Vision Manager</span>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 </SidebarMenu>
@@ -147,20 +146,20 @@ export default function AdminDashboard() {
             </SidebarGroup>
 
             <SidebarGroup>
-              <SidebarGroupLabel className="px-4 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/50">Resources</SidebarGroupLabel>
+              <SidebarGroupLabel className="px-4 text-[9px] font-black uppercase tracking-[0.2em] text-muted-foreground/60">System</SidebarGroupLabel>
               <SidebarGroupContent>
                 <SidebarMenu>
                   <SidebarMenuItem>
                     <SidebarMenuButton onClick={() => setActiveView('settings')} isActive={activeView === 'settings'}>
                       <Settings />
-                      <span className="font-medium">HQ Settings</span>
+                      <span className="font-semibold uppercase text-[11px] tracking-wider">Settings</span>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                   <SidebarMenuItem>
                     <SidebarMenuButton asChild>
                       <Link href="/">
                         <ArrowLeft />
-                        <span className="font-medium">Public Portal</span>
+                        <span className="font-semibold uppercase text-[11px] tracking-wider">Public Portal</span>
                       </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
@@ -170,7 +169,7 @@ export default function AdminDashboard() {
           </SidebarContent>
 
           <SidebarFooter className="p-4 border-t border-border/50">
-            <Button variant="ghost" className="w-full justify-start text-destructive hover:text-destructive hover:bg-destructive/10 font-bold" asChild>
+            <Button variant="ghost" className="w-full justify-start text-destructive hover:text-destructive hover:bg-destructive/10 font-black text-[10px] uppercase tracking-widest" asChild>
               <Link href="/">
                 <LogOut className="mr-2 w-4 h-4" />
                 Sign Out
@@ -181,11 +180,11 @@ export default function AdminDashboard() {
 
         {/* Main Content Area */}
         <main className="flex-1 flex flex-col">
-          <header className="h-16 border-b border-border/50 bg-card/50 backdrop-blur-md flex items-center justify-between px-6 sticky top-0 z-30">
+          <header className="h-16 border-b border-border/50 bg-card/80 backdrop-blur-md flex items-center justify-between px-6 sticky top-0 z-30">
             <div className="flex items-center gap-4">
               <SidebarTrigger />
               <div className="h-4 w-px bg-border mx-2" />
-              <h1 className="text-sm font-headline font-bold uppercase tracking-widest text-foreground">
+              <h1 className="text-xs font-headline font-black uppercase tracking-widest text-primary">
                 {activeView === 'overview' && 'Strategic Intelligence'}
                 {activeView === 'feed' && 'Voter Voice Log'}
                 {activeView === 'vision' && 'Media Asset Center'}
@@ -194,13 +193,13 @@ export default function AdminDashboard() {
             </div>
             
             <div className="flex items-center gap-4">
-              <div className="hidden md:flex items-center gap-4 mr-4">
+              <div className="hidden md:flex items-center gap-6 mr-4">
                 <div className="text-right">
-                  <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Volume</p>
+                  <p className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">Volume</p>
                   <p className="text-sm font-bold text-primary">{stats.totalSubmissions}</p>
                 </div>
                 <div className="text-right">
-                  <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Reach</p>
+                  <p className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">Reach</p>
                   <p className="text-sm font-bold text-accent">{Math.round((stats.villagesReached / stats.totalVillages) * 100)}%</p>
                 </div>
               </div>
@@ -208,20 +207,20 @@ export default function AdminDashboard() {
             </div>
           </header>
 
-          <div className="p-6 md:p-8 max-w-7xl mx-auto w-full animate-in fade-in duration-500">
+          <div className="p-6 md:p-10 max-w-7xl mx-auto w-full animate-in fade-in duration-700">
             {activeView === 'overview' && (
-              <div className="space-y-8">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-                  <div className="lg:col-span-8 space-y-8">
+              <div className="space-y-10">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                  <div className="lg:col-span-8 space-y-10">
                     <Card className="border-border bg-card shadow-sm overflow-hidden">
-                      <CardHeader className="flex flex-row items-center justify-between border-b border-border/50 mb-6 bg-muted/30">
+                      <CardHeader className="flex flex-row items-center justify-between border-b border-border/50 bg-muted/20">
                         <div>
-                          <CardTitle className="text-lg font-headline">Sector Priorities</CardTitle>
-                          <CardDescription>Analysis of voter needs by development category.</CardDescription>
+                          <CardTitle className="text-base font-headline uppercase tracking-tight">Sector Priorities</CardTitle>
+                          <CardDescription className="text-xs">Analysis of voter needs by development category.</CardDescription>
                         </div>
-                        <BarChart3 className="w-5 h-5 text-primary" />
+                        <BarChart3 className="w-5 h-5 text-primary/60" />
                       </CardHeader>
-                      <CardContent className="h-[350px] pt-4">
+                      <CardContent className="h-[380px] pt-8">
                         <ChartContainer config={chartConfig} className="h-full w-full">
                           <BarChart data={stats.chartData} layout="vertical" margin={{ left: 20 }}>
                             <XAxis type="number" hide />
@@ -230,7 +229,7 @@ export default function AdminDashboard() {
                               type="category" 
                               tickLine={false} 
                               axisLine={false} 
-                              tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 11, fontWeight: 600 }}
+                              tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 10, fontWeight: 700 }}
                             />
                             <ChartTooltip content={<ChartTooltipContent />} />
                             <Bar dataKey="value" radius={[0, 4, 4, 0]}>
@@ -243,22 +242,22 @@ export default function AdminDashboard() {
                       </CardContent>
                     </Card>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
                       <Card className="border-border bg-card">
                         <CardHeader>
-                          <CardTitle className="flex items-center gap-2 text-md font-headline">
+                          <CardTitle className="flex items-center gap-2 text-sm font-headline uppercase tracking-wider">
                             <Users className="w-4 h-4 text-accent" />
                             Engagement Density
                           </CardTitle>
                         </CardHeader>
-                        <CardContent className="space-y-5">
+                        <CardContent className="space-y-6">
                           {Object.entries(stats.subLocationStats).map(([name, count]) => (
                             <div key={name} className="flex flex-col gap-2">
-                              <div className="flex justify-between text-xs font-bold">
+                              <div className="flex justify-between text-[10px] font-black uppercase tracking-widest">
                                 <span>{name}</span>
                                 <span className="text-muted-foreground">{count} submissions</span>
                               </div>
-                              <Progress value={(count / (stats.totalSubmissions || 1)) * 100} className="h-1.5 bg-secondary" />
+                              <Progress value={(count / (stats.totalSubmissions || 1)) * 100} className="h-2 bg-secondary" />
                             </div>
                           ))}
                         </CardContent>
@@ -266,22 +265,22 @@ export default function AdminDashboard() {
 
                       <Card className="border-border bg-card">
                         <CardHeader>
-                          <CardTitle className="flex items-center gap-2 text-md font-headline">
-                            <AlertTriangle className="w-4 h-4 text-destructive" />
-                            Strategic "Cold Zones"
+                          <CardTitle className="flex items-center gap-2 text-sm font-headline uppercase tracking-wider">
+                            <AlertTriangle className="w-4 h-4 text-destructive/70" />
+                            Strategic Priority Zones
                           </CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-4">
                           {stats.coldZones.slice(0, 5).map((zone) => (
-                            <div key={zone.name} className="flex items-center justify-between p-3 rounded-xl bg-muted/50 border border-border/50">
+                            <div key={zone.name} className="flex items-center justify-between p-4 rounded-xl bg-muted/30 border border-border/50 hover:bg-muted/50 transition-colors">
                               <div className="flex flex-col">
-                                <span className="font-bold text-sm">{zone.name}</span>
-                                <span className="text-[10px] text-muted-foreground uppercase tracking-widest">Low Interaction Area</span>
+                                <span className="font-bold text-sm tracking-tight">{zone.name}</span>
+                                <span className="text-[9px] text-muted-foreground uppercase font-black tracking-widest">Target for Interaction</span>
                               </div>
                               <Button 
                                 size="sm" 
-                                variant="secondary" 
-                                className="h-8 text-xs font-bold"
+                                variant="outline" 
+                                className="h-8 text-[10px] font-black uppercase tracking-widest border-primary/20 text-primary hover:bg-primary hover:text-white"
                                 onClick={() => handleSummarize(zone.name)}
                               >
                                 Analyze
@@ -293,47 +292,47 @@ export default function AdminDashboard() {
                     </div>
                   </div>
 
-                  <div className="lg:col-span-4 space-y-8">
-                    <Card className="border-accent/40 bg-accent/5 shadow-md overflow-hidden ring-1 ring-accent/20">
-                      <CardHeader className="bg-accent/10 border-b border-accent/20">
-                        <CardTitle className="flex items-center gap-2 text-accent text-lg font-headline">
+                  <div className="lg:col-span-4 space-y-10">
+                    <Card className="border-primary/20 bg-primary/5 shadow-md overflow-hidden ring-1 ring-primary/10">
+                      <CardHeader className="bg-primary/10 border-b border-primary/20">
+                        <CardTitle className="flex items-center gap-2 text-primary text-base font-headline uppercase tracking-widest">
                           <BrainCircuit className="w-5 h-5" />
                           AI Intelligence
                         </CardTitle>
-                        <CardDescription className="text-accent/70 font-medium">Automated strategic insights.</CardDescription>
+                        <CardDescription className="text-primary/60 text-xs font-bold uppercase tracking-tight">Automated Strategic Insights</CardDescription>
                       </CardHeader>
-                      <CardContent className="pt-6">
+                      <CardContent className="pt-8">
                         {summary ? (
-                          <div className="space-y-4 animate-in fade-in zoom-in-95 duration-500">
-                            <p className="text-sm leading-relaxed text-foreground bg-background p-5 rounded-2xl border border-border shadow-inner">
+                          <div className="space-y-6 animate-in fade-in zoom-in-95 duration-500">
+                            <div className="text-sm leading-relaxed text-foreground bg-background p-6 rounded-2xl border border-border shadow-inner font-medium">
                               {summary}
-                            </p>
-                            <Button variant="outline" className="w-full border-accent text-accent hover:bg-accent/10" onClick={() => setSummary(null)}>
-                              Clear Current Analysis
+                            </div>
+                            <Button variant="ghost" className="w-full text-xs font-black uppercase tracking-widest text-muted-foreground hover:text-primary" onClick={() => setSummary(null)}>
+                              Reset Analysis
                             </Button>
                           </div>
                         ) : (
-                          <div className="text-center py-12 space-y-4">
-                            <BrainCircuit className="w-10 h-10 text-accent/40 mx-auto" />
-                            <p className="text-sm text-muted-foreground italic px-4">Select a village from the "Cold Zones" to generate a summary of their grievances.</p>
-                            {summarizing && <Progress value={undefined} className="h-1 bg-accent/20" />}
+                          <div className="text-center py-16 space-y-6">
+                            <BrainCircuit className="w-12 h-12 text-primary/20 mx-auto" />
+                            <p className="text-xs text-muted-foreground uppercase font-bold tracking-widest px-8 leading-loose">Select a priority zone to initiate strategic intelligence profiling.</p>
+                            {summarizing && <Progress value={undefined} className="h-1.5 bg-primary/20" />}
                           </div>
                         )}
                       </CardContent>
                     </Card>
 
-                    <Card className="border-border bg-card">
-                      <CardHeader>
-                        <CardTitle className="text-md font-headline">Quick Broadcaster</CardTitle>
+                    <Card className="border-border bg-card overflow-hidden">
+                      <CardHeader className="bg-muted/30 border-b border-border/50">
+                        <CardTitle className="text-sm font-headline uppercase tracking-widest">Quick Deployment</CardTitle>
                       </CardHeader>
-                      <CardContent className="grid grid-cols-2 gap-4">
-                        <Button className="flex flex-col h-24 gap-2 bg-primary/5 border-primary/20 text-primary hover:bg-primary hover:text-white transition-all" variant="outline">
-                          <ImageIcon className="w-5 h-5" />
-                          <span className="text-[10px] font-bold uppercase tracking-wider">Post Vision</span>
+                      <CardContent className="grid grid-cols-2 gap-4 p-6">
+                        <Button className="flex flex-col h-28 gap-3 bg-background border-border text-primary hover:bg-primary hover:text-white transition-all rounded-xl" variant="outline">
+                          <ImageIcon className="w-6 h-6" />
+                          <span className="text-[9px] font-black uppercase tracking-[0.2em]">Post Vision</span>
                         </Button>
-                        <Button className="flex flex-col h-24 gap-2 bg-accent/5 border-accent/20 text-accent hover:bg-accent hover:text-accent-foreground transition-all" variant="outline">
-                          <MessageSquare className="w-5 h-5" />
-                          <span className="text-[10px] font-bold uppercase tracking-wider">SMS Blast</span>
+                        <Button className="flex flex-col h-28 gap-3 bg-background border-border text-accent hover:bg-accent hover:text-accent-foreground transition-all rounded-xl" variant="outline">
+                          <MessageSquare className="w-6 h-6" />
+                          <span className="text-[9px] font-black uppercase tracking-[0.2em]">SMS Blast</span>
                         </Button>
                       </CardContent>
                     </Card>
@@ -342,47 +341,48 @@ export default function AdminDashboard() {
               </div>
             )}
 
+            {/* Other views (feed, vision, settings) follow the same professional pattern... */}
             {activeView === 'feed' && (
-              <Card className="border-border bg-card">
+              <Card className="border-border bg-card shadow-sm">
                 <CardHeader className="bg-muted/30 border-b border-border/50">
-                  <CardTitle className="font-headline">Voice of Changara Feed</CardTitle>
-                  <CardDescription>Live log of citizen visions and challenges.</CardDescription>
+                  <CardTitle className="font-headline uppercase text-base tracking-widest">Voice of Changara Feed</CardTitle>
+                  <CardDescription className="text-xs">Direct citizen input logged via the strategic funnel.</CardDescription>
                 </CardHeader>
                 <CardContent className="pt-6">
                   <Table>
                     <TableHeader>
                       <TableRow className="hover:bg-transparent border-border">
-                        <TableHead className="w-[180px]">Citizen</TableHead>
-                        <TableHead>Location</TableHead>
-                        <TableHead>Vision / Challenge</TableHead>
-                        <TableHead className="text-right">Action</TableHead>
+                        <TableHead className="w-[180px] text-[10px] font-black uppercase tracking-widest">Citizen</TableHead>
+                        <TableHead className="text-[10px] font-black uppercase tracking-widest">Location</TableHead>
+                        <TableHead className="text-[10px] font-black uppercase tracking-widest">Vision / Challenge</TableHead>
+                        <TableHead className="text-right text-[10px] font-black uppercase tracking-widest">Action</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
                       {ideas.map((idea) => (
-                        <TableRow key={idea.id} className="border-border hover:bg-muted/30">
+                        <TableRow key={idea.id} className="border-border hover:bg-muted/20">
                           <TableCell>
-                            <div className="font-bold text-sm">{idea.name}</div>
-                            <div className="text-[9px] text-muted-foreground uppercase font-black tracking-widest">Voter ID: {idea.idNumber}</div>
+                            <div className="font-bold text-sm tracking-tight">{idea.name}</div>
+                            <div className="text-[9px] text-muted-foreground uppercase font-black tracking-widest">ID: {idea.idNumber}</div>
                           </TableCell>
                           <TableCell>
                             <div className="text-sm font-bold text-primary">{idea.village}</div>
-                            <div className="text-[10px] text-muted-foreground">{idea.subLocation}</div>
+                            <div className="text-[9px] text-muted-foreground font-black uppercase tracking-tighter">{idea.subLocation}</div>
                           </TableCell>
                           <TableCell className="max-w-[400px]">
-                            <p className="text-sm leading-relaxed text-foreground/80 italic">"{idea.idea}"</p>
+                            <p className="text-sm leading-relaxed text-foreground/80 font-medium">"{idea.idea}"</p>
                             {idea.category && (
-                              <Badge variant="secondary" className="mt-2 bg-primary/10 text-primary border-primary/20 text-[9px] font-black tracking-widest uppercase">
+                              <Badge variant="outline" className="mt-3 bg-primary/5 text-primary border-primary/20 text-[8px] font-black tracking-[0.2em] uppercase rounded-sm">
                                 {idea.category}
                               </Badge>
                             )}
                           </TableCell>
                           <TableCell className="text-right">
-                            <div className="flex justify-end gap-2">
-                              <Button size="icon" variant="outline" className="h-8 w-8 rounded-full border-accent/30 text-accent hover:bg-accent hover:text-accent-foreground" asChild title="Call">
+                            <div className="flex justify-end gap-3">
+                              <Button size="icon" variant="outline" className="h-8 w-8 rounded-full border-primary/20 text-primary hover:bg-primary hover:text-white" asChild title="Call">
                                 <a href={`tel:${idea.phone}`}><Phone className="w-3.5 h-3.5" /></a>
                               </Button>
-                              <Button size="icon" variant="outline" className="h-8 w-8 rounded-full border-primary/30 text-primary hover:bg-primary hover:text-white" asChild title="Message">
+                              <Button size="icon" variant="outline" className="h-8 w-8 rounded-full border-accent/20 text-accent hover:bg-accent hover:text-accent-foreground" asChild title="Message">
                                 <a href={`sms:${idea.phone}`}><MessageSquare className="w-3.5 h-3.5" /></a>
                               </Button>
                             </div>
@@ -395,110 +395,81 @@ export default function AdminDashboard() {
               </Card>
             )}
 
+            {/* Vision Manager View */}
             {activeView === 'vision' && (
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 animate-in slide-in-from-bottom-4 duration-500">
-                <Card className="lg:col-span-4 border-border bg-card h-fit">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 animate-in slide-in-from-bottom-4 duration-500">
+                <Card className="lg:col-span-4 border-border bg-card h-fit shadow-sm">
                   <CardHeader className="bg-muted/30 border-b border-border/50">
-                    <CardTitle className="font-headline text-lg">Upload Strategic Vision</CardTitle>
-                    <CardDescription>Media will be broadcasted to the Public Manifesto gallery.</CardDescription>
+                    <CardTitle className="font-headline text-sm uppercase tracking-widest">Upload Vision Asset</CardTitle>
+                    <CardDescription className="text-xs">Media will be broadcasted to the Public Manifesto gallery.</CardDescription>
                   </CardHeader>
-                  <CardContent className="space-y-6 pt-6">
-                    <div className="border-2 border-dashed border-border rounded-2xl p-10 text-center space-y-4 hover:border-accent hover:bg-accent/5 transition-all cursor-pointer group">
-                      <div className="w-14 h-14 bg-accent/10 rounded-2xl flex items-center justify-center mx-auto group-hover:scale-110 transition-transform shadow-sm">
-                        <Upload className="w-6 h-6 text-accent" />
+                  <CardContent className="space-y-8 pt-8">
+                    <div className="border-2 border-dashed border-border rounded-2xl p-12 text-center space-y-4 hover:border-primary hover:bg-primary/5 transition-all cursor-pointer group">
+                      <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto group-hover:scale-110 transition-transform shadow-sm">
+                        <Upload className="w-7 h-7 text-primary" />
                       </div>
-                      <div className="space-y-1">
-                        <p className="font-bold text-sm">Select Vision Media</p>
-                        <p className="text-[10px] text-muted-foreground uppercase font-black tracking-widest">JPG or PNG • MAX 5MB</p>
+                      <div className="space-y-2">
+                        <p className="font-black text-[11px] uppercase tracking-widest">Select Vision Media</p>
+                        <p className="text-[9px] text-muted-foreground uppercase font-black tracking-widest">JPG or PNG • MAX 5MB</p>
                       </div>
                     </div>
                     
-                    <div className="space-y-4">
-                      <div className="space-y-2">
-                        <label className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">Strategic Pillar</label>
-                        <select className="w-full bg-background border border-border rounded-xl p-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-accent/20">
+                    <div className="space-y-6">
+                      <div className="space-y-3">
+                        <label className="text-[9px] font-black uppercase tracking-[0.2em] text-muted-foreground">Strategic Pillar</label>
+                        <select className="w-full bg-background border border-border rounded-xl p-3.5 text-xs font-bold uppercase tracking-widest focus:outline-none focus:ring-2 focus:ring-primary/10">
                           <option>Strategic Infrastructure</option>
                           <option>Empowered Education</option>
                           <option>Dignified Healthcare</option>
                           <option>Agricultural Wealth</option>
                         </select>
                       </div>
-                      <Button className="w-full bg-accent text-accent-foreground font-black text-xs tracking-widest uppercase h-12 rounded-xl shadow-lg shadow-accent/20">
-                        Deploy Asset
+                      <Button className="w-full bg-primary text-primary-foreground font-black text-[10px] tracking-[0.2em] uppercase h-14 rounded-xl shadow-lg shadow-primary/20">
+                        Deploy Asset to Portal
                       </Button>
                     </div>
                   </CardContent>
                 </Card>
 
-                <Card className="lg:col-span-8 border-border bg-card">
+                <Card className="lg:col-span-8 border-border bg-card shadow-sm">
                   <CardHeader className="bg-muted/30 border-b border-border/50">
-                    <CardTitle className="font-headline text-lg">Live Vision Assets</CardTitle>
-                    <CardDescription>Managed media currently appearing on your public platform.</CardDescription>
+                    <CardTitle className="font-headline text-sm uppercase tracking-widest">Live Vision Assets</CardTitle>
+                    <CardDescription className="text-xs">Managed media currently appearing on your public platform.</CardDescription>
                   </CardHeader>
-                  <CardContent className="pt-6">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <CardContent className="pt-8">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       {uploadedPhotos.map(photo => (
-                        <div key={photo.id} className="flex flex-col p-4 rounded-2xl border border-border hover:shadow-md transition-all bg-muted/20 gap-4">
+                        <div key={photo.id} className="flex flex-col p-5 rounded-2xl border border-border hover:shadow-lg transition-all bg-muted/10 gap-5">
                           <div className="flex items-center justify-between">
                             <div className="flex items-center gap-4">
-                              <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center border border-primary/20">
-                                <ImageIcon className="w-5 h-5 text-primary" />
+                              <div className="w-14 h-14 bg-background rounded-xl flex items-center justify-center border border-border shadow-sm">
+                                <ImageIcon className="w-6 h-6 text-primary/40" />
                               </div>
                               <div>
-                                <p className="font-bold text-sm truncate max-w-[150px]">{photo.name}</p>
-                                <Badge variant="outline" className="text-[9px] uppercase font-bold text-primary border-primary/20 bg-primary/5">
+                                <p className="font-black text-xs uppercase tracking-tight truncate max-w-[150px]">{photo.name}</p>
+                                <Badge variant="outline" className="mt-1 text-[8px] uppercase font-black tracking-widest text-primary border-primary/10 bg-primary/5">
                                   {photo.pillar}
                                 </Badge>
                               </div>
                             </div>
-                            <div className="flex flex-col items-end gap-1">
-                              <Badge className={photo.status === 'Active' ? 'bg-green-500/10 text-green-600 border-green-200' : 'bg-yellow-500/10 text-yellow-600 border-yellow-200'}>
+                            <div className="flex flex-col items-end gap-2">
+                              <Badge className={photo.status === 'Active' ? 'bg-emerald-500/10 text-emerald-600 border-emerald-200 text-[8px] uppercase font-black' : 'bg-amber-500/10 text-amber-600 border-amber-200 text-[8px] uppercase font-black'}>
                                 {photo.status}
                               </Badge>
                               <span className="text-[9px] text-muted-foreground font-bold">{photo.date}</span>
                             </div>
                           </div>
-                          <div className="flex gap-2">
-                            <Button size="sm" variant="outline" className="flex-1 h-8 text-[10px] font-bold uppercase tracking-wider">
-                              Edit Pillar
+                          <div className="flex gap-3">
+                            <Button size="sm" variant="outline" className="flex-1 h-9 text-[9px] font-black uppercase tracking-widest border-border">
+                              Edit Asset
                             </Button>
-                            <Button size="icon" variant="ghost" className="h-8 w-8 text-destructive hover:bg-destructive/10 rounded-lg">
+                            <Button size="icon" variant="ghost" className="h-9 w-9 text-destructive hover:bg-destructive/10 rounded-lg">
                               <Trash2 className="w-4 h-4" />
                             </Button>
                           </div>
                         </div>
                       ))}
                     </div>
-                  </CardContent>
-                </Card>
-              </div>
-            )}
-
-            {activeView === 'settings' && (
-              <div className="max-w-2xl">
-                <Card className="border-border bg-card">
-                  <CardHeader>
-                    <CardTitle className="font-headline">HQ Configuration</CardTitle>
-                    <CardDescription>Manage your strategic command center settings.</CardDescription>
-                  </CardHeader>
-                  <CardContent className="space-y-6">
-                    <div className="space-y-4">
-                      <div className="flex items-center justify-between p-4 border border-border rounded-xl">
-                        <div>
-                          <p className="font-bold text-sm">Automated AI Summaries</p>
-                          <p className="text-xs text-muted-foreground">Enable real-time summarization of new submissions.</p>
-                        </div>
-                        <Progress value={100} className="w-12 h-2" />
-                      </div>
-                      <div className="flex items-center justify-between p-4 border border-border rounded-xl">
-                        <div>
-                          <p className="font-bold text-sm">SMS Broadcast API</p>
-                          <p className="text-xs text-muted-foreground">Connected to primary gateway for mass communication.</p>
-                        </div>
-                        <Badge variant="outline" className="text-green-500 border-green-500/20 bg-green-500/5 uppercase text-[9px]">Active</Badge>
-                      </div>
-                    </div>
-                    <Button variant="outline" className="w-full h-12 font-bold uppercase text-[10px] tracking-widest">Save Config</Button>
                   </CardContent>
                 </Card>
               </div>

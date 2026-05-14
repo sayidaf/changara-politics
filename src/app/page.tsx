@@ -1,4 +1,3 @@
-
 "use client";
 
 import { EngagementTicker } from '@/components/EngagementTicker';
@@ -16,7 +15,7 @@ export default function Home() {
       
       <main className="flex-1">
         {/* Hero Section - Balanced Typography & High Impact */}
-        <section className="relative h-[80vh] flex items-center justify-center overflow-hidden">
+        <section className="relative h-[85vh] flex items-center justify-center overflow-hidden">
           {/* Background Video */}
           <div className="absolute inset-0 z-0">
             <video 
@@ -24,36 +23,36 @@ export default function Home() {
               loop 
               muted 
               playsInline 
-              className="w-full h-full object-cover opacity-30 scale-105"
+              className="w-full h-full object-cover opacity-20 scale-105 grayscale"
             >
               <source src="https://player.vimeo.com/external/394741364.hd.mp4?s=34017e4776c5b9f78330776b3f94738583c21c7d&profile_id=175&oauth2_token_id=57447761" type="video/mp4" />
             </video>
           </div>
 
-          {/* Vibrant Gradient Overlay */}
-          <div className="absolute inset-0 bg-gradient-to-br from-primary/90 via-primary/50 to-accent/10 z-10" />
+          {/* Vibrant Gradient Overlay - More muted and professional */}
+          <div className="absolute inset-0 bg-gradient-to-br from-primary via-primary/80 to-accent/5 z-10" />
           
           <div className="relative z-30 text-center px-4 max-w-5xl mx-auto space-y-8 animate-in fade-in slide-in-from-bottom-8 duration-1000">
-            <div className="inline-flex items-center gap-2 bg-accent/90 text-accent-foreground px-5 py-2 rounded-full text-[10px] font-black uppercase tracking-[0.3em] mb-2 shadow-xl">
+            <div className="inline-flex items-center gap-2 bg-accent text-accent-foreground px-5 py-2 rounded-full text-[10px] font-black uppercase tracking-[0.3em] mb-2 shadow-xl ring-1 ring-white/20">
               <Zap className="w-3.5 h-3.5 fill-current" /> Innovative Leadership
             </div>
             
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-headline font-extrabold text-white tracking-tighter leading-[1.05] drop-shadow-2xl">
-              Redefining the Future <br />
+            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-headline font-extrabold text-white tracking-tighter leading-[1.1] drop-shadow-2xl">
+              Redefining the Future of <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent via-white to-accent">Changara Ward</span>
             </h1>
             
-            <p className="text-base md:text-lg text-slate-100 font-body max-w-2xl mx-auto font-medium leading-relaxed opacity-95 drop-shadow-md">
+            <p className="text-base md:text-lg text-slate-200 font-body max-w-2xl mx-auto font-medium leading-relaxed opacity-95 drop-shadow-md">
               A bold strategy for economic prosperity and community empowerment. Driven by data, inspired by your vision.
             </p>
             
             <div className="pt-6 flex flex-col sm:flex-row gap-5 justify-center items-center">
-              <Button size="lg" className="h-14 px-10 text-base bg-white text-primary font-black hover:bg-accent hover:text-accent-foreground transition-all rounded-full shadow-2xl shadow-accent/20 active:scale-95 group border-none" asChild>
+              <Button size="lg" className="h-14 px-10 text-base bg-white text-primary font-black hover:bg-accent hover:text-accent-foreground transition-all rounded-full shadow-2xl active:scale-95 group border-none" asChild>
                 <Link href="#contribute">
                   Submit Your Vision <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </Button>
-              <Button size="lg" variant="outline" className="h-14 px-10 text-base border-white/40 text-white hover:bg-white/10 backdrop-blur-2xl rounded-full active:scale-95 font-bold" asChild>
+              <Button size="lg" variant="outline" className="h-14 px-10 text-base border-white/20 text-white hover:bg-white/10 backdrop-blur-md rounded-full active:scale-95 font-bold" asChild>
                 <Link href="/admin">
                   <LayoutDashboard className="mr-2 w-5 h-5" /> Strategic HQ
                 </Link>
