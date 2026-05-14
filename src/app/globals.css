@@ -11,42 +11,42 @@
     --card-foreground: 222 47% 11%;
     --popover: 0 0% 100%;
     --popover-foreground: 222 47% 11%;
-    --primary: 217 61% 27%;
+    --primary: 221 83% 53%; /* Brighter, high-energy blue */
     --primary-foreground: 210 40% 98%;
     --secondary: 210 40% 90%;
-    --secondary-foreground: 217 61% 27%;
+    --secondary-foreground: 221 83% 53%;
     --muted: 210 40% 90%;
     --muted-foreground: 215 20% 45%;
-    --accent: 46 65% 52%;
+    --accent: 46 95% 58%; /* More vibrant gold */
     --accent-foreground: 222 47% 11%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
     --border: 214 32% 91%;
     --input: 214 32% 91%;
-    --ring: 217 61% 27%;
-    --radius: 0.75rem;
+    --ring: 221 83% 53%;
+    --radius: 1rem;
   }
 
   .dark {
-    --background: 222 47% 11%;
+    --background: 222 47% 6%;
     --foreground: 210 40% 98%;
-    --card: 222 47% 13%;
+    --card: 222 47% 8%;
     --card-foreground: 210 40% 98%;
-    --popover: 222 47% 11%;
+    --popover: 222 47% 6%;
     --popover-foreground: 210 40% 98%;
-    --primary: 217 61% 27%;
+    --primary: 217 91% 60%; /* High-tech blue for dark mode */
     --primary-foreground: 210 40% 98%;
-    --secondary: 222 47% 20%;
+    --secondary: 222 47% 12%;
     --secondary-foreground: 210 40% 98%;
-    --muted: 222 47% 20%;
+    --muted: 222 47% 12%;
     --muted-foreground: 215 20% 65%;
-    --accent: 46 65% 52%;
+    --accent: 46 95% 58%;
     --accent-foreground: 222 47% 11%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
-    --border: 222 47% 20%;
-    --input: 222 47% 20%;
-    --ring: 46 65% 52%;
+    --border: 222 47% 15%;
+    --input: 222 47% 15%;
+    --ring: 46 95% 58%;
   }
 }
 
